@@ -1,1 +1,40 @@
-<p></p>
+<blockquote><p><strong>Pertanyaan: bisa lihat siapa yang sudah mengerjakan tugas dan nilainya?</strong> Ya — terbukti dengan data nyata. Berikut pipeline lengkapnya dan modul transformasinya.</p></blockquote>
+
+<h2>Pipeline akses Classroom → payload penilaian</h2>
+<ul>
+<li><strong>Token OAuth</strong> (sekali): browser flow + tunnel SSH 8765, fallback paste URL redirect. Tersimpan di <code>/opt/data/mcp-tokens/classroom.json</code> + <code>classroom.client.json</code> (mode 600). Server MCP Classroom tidak dipakai (terbukti mengembalikan <code>tools: []</code>).</li>
+<li><strong>gc_sync.py</strong> (Python REST): <code>--list</code> cetak HTTP status + daftar kelas; <code>--course-id</code> tarik students + courseWork + studentSubmissions (paginasi nextPageToken), auto-refresh 401 sekali, menulis <code>payload.json</code> ter-anonim.</li>
+<li><strong>Modul Node ESM</strong> <code>buildClassroomPayload(input, config)</code> — fungsi murni tanpa framework, terinspirasi pola indeks terpusat build_growth.py (indeks array ke courseWork, bukan id mentah).</li>
+<li><strong>Skill <code>classroom-access</code></strong> — terdaftar di Hermes (kategori web), berisi skrip + referensi skema dan edge case.</li>
+</ul>
+
+<h2>Bukti nyata: kelas Tess (403591003383)</h2>
+<ul>
+<li><code>--list</code>: HTTP 200, 3 kelas — DRAF Kelas XII IT (536512391532), DTS UIXB5 (499798658790), Tess (403591003383).</li>
+<li><code>--course-id 403591003383</code>: 3 siswa, 3 tugas, 9 submission.</li>
+<li>Hasil: siswa <code>stu-dab55319bbdd</code> mengerjakan dan dinilai <strong>90</strong>; <code>stu-3ed65f59454b</code> dinilai <strong>20</strong>; <code>stu-6919c9fb0af9</code> belum mengumpulkan apa pun (completionRate 0.0).</li>
+<li>Identitas tidak bocor: hanya <code>stu- + HMAC-SHA256(secret, userId)[:12]</code>.</li>
+</ul>
+
+<h2>9 aturan domain modul</h2>
+<ol>
+<li>Roster terpisah dari progress; semua siswa ACTIVE = penyebut kelas, termasuk yang belum kumpul.</li>
+<li>Tanpa nama/email/userId asli — anonim HMAC-SHA256 deterministik.</li>
+<li>Tugas core dari daftar eksplisit guru (<code>coreWorkIds</code>), bukan ambang persentase.</li>
+<li>State: NEW/CREATED→0, TURNED_IN→1, RETURNED→2, RECLAIMED_BY_STUDENT→3.</li>
+<li><code>late === true</code> → lateIdx terpisah.</li>
+<li><code>assignedGrade</code> hanya jika number; draftGrade diabaikan; null tidak jadi 0.</li>
+<li>INDIVIDUAL_STUDENTS → targetIdx selektif; ALL_STUDENTS → semua siswa aktif.</li>
+<li>Per siswa: missingCoreIdx, waitingReviewIdx (state 1), reclaimedIdx (state 3), completionRate.</li>
+<li>transferred_out = arsip: histori tersimpan, keluar dari penyebut aktif.</li>
+</ol>
+
+<h2>Deliverable &amp; uji</h2>
+<ul>
+<li>Skema + penjelasan field: <code>schema.md</code> (keterbatasan v1: <code>config.tracks</code> belum diimplementasi).</li>
+<li>Edge case (14): draftGrade vs assignedGrade, due null, siswa keluar lalu masuk lagi (userId sama → studentId sama, histori menyatu), re-submission (state terakhir + nilai terakhir menang), submission untuk work terhapus, <code>"90"</code> string ditolak, dll.</li>
+<li>Contoh minimal (3 tugas termasuk 1 selektif, 3 siswa termasuk 1 belum kumpul dan 1 transferred_out) teruji: <code>node run-example.mjs</code> → OUTPUT_OK, PII_LEAK: TIDAK ADA, grade 95 tersimpan (draftGrade 88 diabaikan), tugas selektif hanya di target pemiliknya, missingCoreIdx menangkap siswa belum kumpul, arsip memakai histori grade 80, exit 0.</li>
+</ul>
+
+<h2>Status</h2>
+<p>Semua eksekusi foreground tanpa persist_on_release; token/secret tidak pernah dicetak. File lokal: <code>/opt/data/cache/scratch/classroom-payload/</code>, skill: <code>/opt/data/skills/web/classroom-access/</code>.</p>
