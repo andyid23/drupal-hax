@@ -37,14 +37,16 @@ jobs:
         # `git worktree remove` gagal "File name too long" tiap run. Deploy git
         # murni + rsync --delete memastikan sampah itu tidak pernah kembali.
         run: |
-          git config user.name "andyid23"
-          git config user.email "andyid23@users.noreply.github.com"
           rm -rf /tmp/dh-gh-pages
           git clone --depth 1 --branch gh-pages \
             "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/andyid23/drupal-hax.git" \
             /tmp/dh-gh-pages
           rsync -a --delete --exclude '.git' --exclude '.github' ./ /tmp/dh-gh-pages/
           cd /tmp/dh-gh-pages
+          # Identitas HARUS di sini (di klon deploy), bukan di workspace utama —
+          # commit e7f5ae7 gagal karena config lokal workspace tidak terbawa.
+          git config user.name "andyid23"
+          git config user.email "andyid23@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
             git add -A
             git commit -m "Deploy from @ andyid23/drupal-hax@${GITHUB_SHA}"
