@@ -45,5 +45,13 @@
 <li>Adapter situs: <code>classroom-to-penilaian.mjs</code> — classroom-progress/v1 → penilaian-siswa/v1 (nis/nama/skor/level/komponen/audit/remidi) untuk <code>&lt;student-report&gt;</code>. Payload nyata kelas Tess live di hax-growth-student-dashboard: <code>data/penilaian/kelas-tess.json</code> (HTTP 200) dengan 3 siswa — skor 90 (mahir), 0 dan 48 (perlu-bimbingan + remidi).</li>
 </ul>
 
+<h2>Sistem lengkap: repo guru &amp; siswa terpisah</h2>
+<ul>
+<li><strong>hax-class-assessment</strong> (private, tanpa Pages) — repo guru: payload semua siswa per kelas + skrip (<code>gc_sync.py</code>, <code>classroom-to-penilaian.mjs</code>, <code>split-by-student.mjs</code>). <a href="https://github.com/andyid23/hax-class-assessment">github.com/andyid23/hax-class-assessment</a></li>
+<li><strong>hax-student-portfolio</strong> (publik + Pages) — siswa: data diri sendiri (<code>gc_student.py</code> self-fetch atau file dari guru), <code>&lt;student-timeline&gt;</code>. Live: <a href="https://andyid23.github.io/hax-student-portfolio/">andyid23.github.io/hax-student-portfolio</a></li>
+<li><strong>hax-growth-student-dashboard</strong> (publik + Pages) — panel guru <code>&lt;student-report&gt;</code>. Live: <a href="https://andyid23.github.io/hax-growth-student-dashboard/">andyid23.github.io/hax-growth-student-dashboard</a></li>
+<li><strong>hax-growth-haxcms</strong> (publik + Pages) — panduan hax.cloud + 2 halaman alur: <a href="https://andyid23.github.io/hax-growth-haxcms/pages/item-95b70963-7b09-4cb0-88ca-1c2a9235f58c/index.html">Alur Guru</a> · <a href="https://andyid23.github.io/hax-growth-haxcms/pages/item-a51a694b-9f10-4f9a-80e9-3a914d1a44c3/index.html">Alur Siswa</a></li>
+</ul>
+
 <h2>Status</h2>
 <p>Semua eksekusi foreground tanpa persist_on_release; token/secret tidak pernah dicetak. File lokal: <code>/opt/data/cache/scratch/classroom-payload/</code>, skill: <code>/opt/data/skills/web/classroom-access/</code>.</p>
