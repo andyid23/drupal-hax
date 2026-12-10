@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<item>
+<id>item-dba8e9b1-fcd0-451e-9672-6f90abb218b9</id>
+<indent>0</indent>
+<location>pages/item-dba8e9b1-fcd0-451e-9672-6f90abb218b9/index.xml</location>
+<slug>modul-payload-classroom</slug>
+<order>0</order>
+<parent></parent>
+<title>Modul payload penilaian dari Google Classroom (Node ESM)</title>
+<description></description>
+<metadata>
+<created>1796895846</created>
+<updated>1796895846</updated>
+<images>
+</images>
+<videos>
+</videos>
+</metadata>
+<content><![CDATA[<p></p>]]></content>
+</item>
