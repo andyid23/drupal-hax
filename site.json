@@ -842,6 +842,22 @@
       }
     },
     {
+      "id": "item-f0e0b07c-f2d8-4a1f-9c09-ea8971417034",
+      "indent": 0,
+      "location": "pages/item-f0e0b07c-f2d8-4a1f-9c09-ea8971417034/index.html",
+      "slug": "web-remidi-kelas",
+      "order": 0,
+      "parent": null,
+      "title": "Web Remidi Kelasku — kuis statis siap deploy",
+      "description": "",
+      "metadata": {
+        "created": 1796876015,
+        "updated": 1796876015,
+        "images": [],
+        "videos": []
+      }
+    },
+    {
       "id": "item-d4e5f6a7",
       "indent": 0,
       "location": "pages/item-d4e5f6a7/index.html",
