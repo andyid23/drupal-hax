@@ -63,6 +63,7 @@ Managed files (feeds, search indexes, manifests, and this `llms.txt`) are genera
 - [Audit principles webapps: 3 hilang, 4 body stub, gambar Kity](https://localhost/mysite/pages/item-0cca42a0-7124-4d2f-82c7-32829a7d1857/index.md)
 - [Web Remidi Kelasku — kuis statis siap deploy](https://localhost/mysite/pages/item-f0e0b07c-f2d8-4a1f-9c09-ea8971417034/index.md)
 - [Repo tugas siswa: adaptasi visual hax.cloud (praw)](https://localhost/mysite/pages/item-e374efaa-4641-413e-9637-111e6ce24eff/index.md)
+- [Cara pakai skill HAX di Hermes](https://localhost/mysite/pages/item-46ffe4d6-2a11-4181-af3b-5253c5803918/index.md)
 - [Clone Lesson first-program ke vba.pesanweb.my.id](https://localhost/mysite/pages/item-d4e5f6a7/index.md): Clone end-to-end lesson Skilling ke Drupal 8 vba.pesanweb.my.id: node 344, body Indonesia, book outline, verifikasi 5 gate.
 
 ## Optional
