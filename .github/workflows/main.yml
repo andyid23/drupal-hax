@@ -31,9 +31,24 @@ jobs:
       - name: Install and Build 🔧 # This example project is built using npm and outputs the result to the 'build' folder. Replace with the commands required to build your project, or remove this step entirely if your site is pre-built.
         run: |
           npm run ghpages:build
-      - name: Deploy to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4.6.3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages # The branch the action should deploy to.
-          folder: ./ # The folder the action should deploy.
+      - name: Deploy to gh-pages (git murni, tanpa worktree/temp-folder) 🚀
+        # Latar: JamesIves dengan folder ./ pernah meng-commit folder temp-nya
+        # sendiri ke gh-pages secara rekursif (nested 80 lapis, 196 MB) sampai
+        # `git worktree remove` gagal "File name too long" tiap run. Deploy git
+        # murni + rsync --delete memastikan sampah itu tidak pernah kembali.
+        run: |
+          git config user.name "andyid23"
+          git config user.email "andyid23@users.noreply.github.com"
+          rm -rf /tmp/dh-gh-pages
+          git clone --depth 1 --branch gh-pages \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/andyid23/drupal-hax.git" \
+            /tmp/dh-gh-pages
+          rsync -a --delete --exclude '.git' --exclude '.github' ./ /tmp/dh-gh-pages/
+          cd /tmp/dh-gh-pages
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "Deploy from @ andyid23/drupal-hax@${GITHUB_SHA}"
+            git push origin gh-pages
+          else
+            echo "No changes to deploy."
+          fi
