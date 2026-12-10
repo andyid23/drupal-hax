@@ -1,0 +1,37 @@
+<h2>Ringkasan</h2>
+<p>Investigasi skill PRAW (<a href="https://github.com/haxtheweb/praw">haxtheweb/praw</a>) menghasilkan dua output: 14 skill PRAW terinstall di profil Hermes, dan repo tugas siswa baru <a href="https://github.com/andyid23/hax-growth-student-dashboard">andyid23/hax-growth-student-dashboard</a> (commit awal <code>9f86ff3</code>, GitHub Pages aktif HTTP 201).</p>
+
+<h3>Skill PRAW yang terinstall</h3>
+<p>Sebelumnya tidak ada skill praw di 75 skill lokal. Dari repo praw (55+ skill workflow, format SKILL.md standar agent) dipilih dan disalin ke <code>/opt/data/skills/web/</code>:</p>
+<ul>
+  <li>Dasar HAX: <code>hax-mental-model</code>, <code>hax-site-structure</code>, <code>hax-content-authoring</code>, <code>hax-design-system</code>, <code>hax-theme-builder</code></li>
+  <li>Audit: <code>hax-a11y-audit</code>, <code>hax-udl-audit</code>, <code>hax-multimedia-principles-audit</code>, <code>hax-content-chunking-audit</code>, <code>hax-instructional-events-audit</code></li>
+  <li>Pedagogi: <code>grad-blooms</code>, <code>hax-feedback-design</code>, <code>hax-ubd-grasps</code>, <code>hax-ubd-stage2</code></li>
+</ul>
+<p>Instal penuh tersedia via <code>npx skills add haxtheweb/praw --all</code>; interface skills CLI (<code>hax-site-building</code> dkk.) adalah milik repo <code>create</code>, bukan praw.</p>
+
+<h3>Temuan riset</h3>
+<ul>
+  <li><strong>hax.cloud adalah situs HAXcms penuh</strong> — halamannya memuat <code>haxcms-site-builder</code>, <code>HAXCMSLitElementTheme</code>, wc-autoload. Visual yang ditiru siswa adalah <em>theme</em> HAXcms, bukan kode chart terpisah.</li>
+  <li>Tidak ada implementasi chart di repo praw — <code>ecosystem/web/</code> hanya berisi data JSON/MMD (anatomies). Jadi "meniru visual" berarti meniru kesetiaan tampilan (token DDD, tipografi, dark mode), bukan menyalin rendering.</li>
+  <li>Data <code>ecosystem/build/data/growth/</code> berisi 6 JSON statis (272 KB) hasil generator <code>build_growth.py</code>: series (komit/kontributor per bulan), payload, elements, themes, repos, contributors. Snapshot dipakai: <code>meta.generated</code> 2026-11-30, commit sumber <code>da2f21ea</code>.</li>
+  <li>Paket <code>@haxtheweb/ddd</code> tidak tersedia di npm/CDN (404) — starter memakai subset token manual, dan ekstraksi token asli dari DevTools hax.cloud dijadikan bagian tugas siswa.</li>
+</ul>
+
+<h3>Struktur repo tugas siswa</h3>
+<p>Starter <strong>tanpa build-step</strong> (vanilla custom element, data statis) agar tugas stabil saat penilaian:</p>
+<ul>
+  <li><code>data/</code> — 6 JSON growth + README asal-usul snapshot</li>
+  <li><code>src/components/</code> — <code>GrowthChart</code> (contoh jadi, SVG + tabel tersembunyi aksesibel) + 4 stub siswa: <code>element-explorer</code>, <code>theme-gallery</code>, <code>repo-map</code>, <code>contributor-wall</code></li>
+  <li><code>src/styles/</code> — <code>ddd-tokens.css</code> (subset starter + mode gelap) dan <code>global.css</code></li>
+  <li><code>docs/brief-tugas.md</code> — brief GRASPS + rubrik Bloom (Remember 5% … Create 20%), pengumpulan via fork → PR <code>tugas/&lt;nama&gt;</code></li>
+  <li><code>.github/workflows/pages.yml</code> — deploy statis ke GitHub Pages</li>
+  <li><code>LICENSE</code> Apache-2.0 + <code>NOTICE</code> atribusi HAXTheWeb/praw</li>
+</ul>
+
+<h3>Langkah lanjut</h3>
+<ul>
+  <li>Bagikan brief ke kelas; siswa fork → PR</li>
+  <li>Penilaian memakai skill audit: <code>hax-a11y-audit</code>, <code>hax-udl-audit</code>, <code>hax-multimedia-principles-audit</code> + umpan balik <code>hax-feedback-design</code></li>
+  <li>Galeri hasil karya siswa bisa dipublikasikan sebagai halaman baru di situs ini</li>
+</ul>

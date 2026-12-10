@@ -858,6 +858,22 @@
       }
     },
     {
+      "id": "item-e374efaa-4641-413e-9637-111e6ce24eff",
+      "indent": 0,
+      "location": "pages/item-e374efaa-4641-413e-9637-111e6ce24eff/index.html",
+      "slug": "adaptasi-hax-cloud-tugas-siswa",
+      "order": 0,
+      "parent": null,
+      "title": "Repo tugas siswa: adaptasi visual hax.cloud (praw)",
+      "description": "",
+      "metadata": {
+        "created": 1796879684,
+        "updated": 1796879684,
+        "images": [],
+        "videos": []
+      }
+    },
+    {
       "id": "item-d4e5f6a7",
       "indent": 0,
       "location": "pages/item-d4e5f6a7/index.html",
