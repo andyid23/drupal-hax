@@ -36,5 +36,14 @@
 <li>Contoh minimal (3 tugas termasuk 1 selektif, 3 siswa termasuk 1 belum kumpul dan 1 transferred_out) teruji: <code>node run-example.mjs</code> → OUTPUT_OK, PII_LEAK: TIDAK ADA, grade 95 tersimpan (draftGrade 88 diabaikan), tugas selektif hanya di target pemiliknya, missingCoreIdx menangkap siswa belum kumpul, arsip memakai histori grade 80, exit 0.</li>
 </ul>
 
+<h2>Mengisi nilai balik ke Classroom — teruji</h2>
+<ul>
+<li>Mode baru <code>gc_sync.py --course-id &lt;ID&gt; --set-grades &lt;file.json&gt;</code> — file <code>{"stu-&lt;hmac&gt;": {"&lt;workIdx&gt;": &lt;grade&gt;}}</code>; reverse lookup HMAC hanya di memori, userId asli tidak pernah tersimpan/dicetak.</li>
+<li>Temuan penting: PATCH nilai ke tugas yang dibuat lewat UI Classroom gagal <strong>HTTP 403 <code>@ProjectPermissionDenied</code></strong> — Google hanya mengizinkan project Developer Console yang <em>membuat</em> courseWork menulis nilai (scope tulis sudah ter-grant; bukan itu penyebabnya).</li>
+<li>Solusi teruji: tugas dibuat lewat API — POST <code>/courseWork</code> butuh field <strong><code>workType</code></strong> (bukan <code>courseWorkType</code>; itu field studentSubmissions). Hasil: PATCH 200 → nilai 75 tersimpan, round-trip GET valid; submission state NEW pun bisa langsung dinilai.</li>
+<li>Alternatif: admin domain EDU me-whitelist project di Admin Console.</li>
+<li>Adapter situs: <code>classroom-to-penilaian.mjs</code> — classroom-progress/v1 → penilaian-siswa/v1 (nis/nama/skor/level/komponen/audit/remidi) untuk <code>&lt;student-report&gt;</code>. Payload nyata kelas Tess live di hax-growth-student-dashboard: <code>data/penilaian/kelas-tess.json</code> (HTTP 200) dengan 3 siswa — skor 90 (mahir), 0 dan 48 (perlu-bimbingan + remidi).</li>
+</ul>
+
 <h2>Status</h2>
 <p>Semua eksekusi foreground tanpa persist_on_release; token/secret tidak pernah dicetak. File lokal: <code>/opt/data/cache/scratch/classroom-payload/</code>, skill: <code>/opt/data/skills/web/classroom-access/</code>.</p>
