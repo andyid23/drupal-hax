@@ -1,0 +1,255 @@
+id: item-6f52ad74-dddd-4e41-ba24-2ca4c89ca04d
+indent: 0
+location: pages/item-6f52ad74-dddd-4e41-ba24-2ca4c89ca04d/index.yaml
+slug: instalasi-openvpn-server-docker-tun
+order: 0
+parent: null
+title: 'Instalasi OpenVPN Server di Docker: TUN tidak tersedia (tidak bisa jalan)'
+description: ''
+metadata:
+  created: 1797405459
+  updated: 1797405459
+  images: []
+  videos: []
+content: >-
+  <h2>Ringkasan</h2>
+
+  <p>Mencoba memasang <strong>OpenVPN server</strong> (script
+  <code>openvpn-install.sh</code> dari
+  <code>github.com/angristan/openvpn-install</code>) di dalam container Docker.
+  Server <em>berhasil terinstall</em> — sertifikat, config, dan key lengkap —
+  tetapi <strong>proses OpenVPN tidak bisa berjalan</strong> karena container
+  tidak punya akses ke perangkat <strong>TUN</strong> (TUN/TAP tunnel
+  device).</p>
+
+
+  <h2>Status akhir</h2>
+
+  <ul>
+
+  <li>✅ OpenVPN 2.6.14 terinstall</li>
+
+  <li>✅ Sertifikat server + client <code>bangandy</code> dibuat di
+  <code>/etc/openvpn/server/easy-rsa/pki/</code></li>
+
+  <li>✅ Config <code>/etc/openvpn/server/server.conf</code> sudah
+  diperbaiki</li>
+
+  <li>✅ Key <code>tc.key</code> (tls-crypt) dibuat</li>
+
+  <li>❌ OpenVPN <strong>tidak jalan</strong> — gagal dengan error fatal TUN</li>
+
+  </ul>
+
+
+  <h2>Error fatal (akar masalah)</h2>
+
+  <pre><code>ERROR: Cannot ioctl TUNSETIFF tun: Operation not permitted
+  (errno=1)
+
+  Exiting due to fatal error</code></pre>
+
+  <p><strong>Penyebab:</strong> container Docker dijalankan tanpa kapabilitas
+  <code>NET_ADMIN</code>/<code>SYS_ADMIN</code> dan tanpa pemetaan perangkat
+  <code>/dev/net/tun</code>. Device node <code>/dev/net/tun</code> memang ada
+  (major 10, minor 200), tapi kernel menolak <code>ioctl TUNSETIFF</code> karena
+  container kekurangan izin.</p>
+
+  <p>Ini <strong>bukan</strong> masalah config OpenVPN — ini masalah cara
+  container dijalankan. Tidak ada perubahan config yang bisa memperbaikinya.</p>
+
+
+  <h2>Urutan error yang ditemui saat instalasi</h2>
+
+  <ol>
+
+  <li><code>wget: command not found</code> → pakai <code>curl</code> (wget tidak
+  terpasang).</li>
+
+  <li><code>curl -O openvpn-install.sh</code> gagal → harus <code>curl -o
+  openvpn-install.sh &lt;url&gt;</code> (huruf kecil <code>-o</code>).</li>
+
+  <li>Script keluar <em>"The system does not have the TUN device available"</em>
+  → <code>/dev/net/tun</code> belum ada.</li>
+
+  <li><code>modprobe: command not found</code> → kmod tidak terinstall (normal
+  di container).</li>
+
+  <li><code>mknod /dev/net/tun c 10 200</code> → "File exists" (device node
+  ternyata sudah ada).</li>
+
+  <li>Config error <code>local (2.6.14)</code> → baris <code>local</code> rusak
+  (versi menempel), dihapus dari config.</li>
+
+  <li><code>Cannot pre-load keyfile (tc.key)</code> → key tls-crypt belum
+  dibuat.</li>
+
+  <li><strong>FINAL:</strong> <code>Cannot ioctl TUNSETIFF tun: Operation not
+  permitted</code> → container tidak punya akses TUN.</li>
+
+  </ol>
+
+
+  <h2>Langkah instalasi yang sudah dijalankan (rekap perintah)</h2>
+
+
+  <h3>1. Download installer</h3>
+
+  <pre><code>curl -o openvpn-install.sh https://git.io/vpn
+
+  chmod +x openvpn-install.sh</code></pre>
+
+
+  <h3>2. Install OpenVPN</h3>
+
+  <pre><code>apt update &amp;&amp; apt install -y openvpn iproute2</code></pre>
+
+
+  <h3>3. Jalankan installer (pilih SERVER)</h3>
+
+  <pre><code>./openvpn-install.sh</code></pre>
+
+  <ul>
+
+  <li>Protocol: <strong>UDP</strong> (1)</li>
+
+  <li>Port: <strong>1194</strong></li>
+
+  <li>DNS: <strong>Google</strong> (2)</li>
+
+  <li>Nama client pertama: <strong>bangandy</strong></li>
+
+  </ul>
+
+
+  <h3>4. Perbaiki config (buang baris <code>local</code> rusak)</h3>
+
+  <pre><code>cat &gt; /etc/openvpn/server/server.conf &lt;&lt;'EOF'
+
+  port 1194
+
+  proto udp
+
+  dev tun
+
+  ca ca.crt
+
+  cert server.crt
+
+  key server.key
+
+  dh dh.pem
+
+  auth SHA512
+
+  tls-crypt tc.key
+
+  topology subnet
+
+  server 10.8.0.0 255.255.255.0
+
+  push "redirect-gateway def1 bypass-dhcp"
+
+  ifconfig-pool-persist ipp.txt
+
+  push "dhcp-option DNS 8.8.8.8"
+
+  push "dhcp-option DNS 8.8.4.4"
+
+  push "block-outside-dns"
+
+  keepalive 10 120
+
+  user nobody
+
+  group nogroup
+
+  persist-key
+
+  persist-tun
+
+  verb 3
+
+  crl-verify crl.pem
+
+  explicit-exit-notify
+
+  EOF</code></pre>
+
+
+  <h3>5. Generate key tls-crypt</h3>
+
+  <pre><code>openvpn --genkey --secret /etc/openvpn/server/tc.key
+
+  chmod 600 /etc/openvpn/server/tc.key</code></pre>
+
+
+  <h3>6. Start server</h3>
+
+  <pre><code>cd /etc/openvpn/server
+
+  openvpn --config server.conf &amp;</code></pre>
+
+
+  <h3>7. Verifikasi</h3>
+
+  <pre><code>ps aux | grep openvpn | grep -v grep
+
+  ss -tulpn | grep 1194</code></pre>
+
+
+  <h2>Cara menjalankan yang benar</h2>
+
+  <p>Restart container dengan flag kapabilitas TUN, lalu start ulang
+  OpenVPN:</p>
+
+  <pre><code>docker run --cap-add SYS_ADMIN --cap-add NET_ADMIN --device
+  /dev/net/tun -it &lt;nama-image&gt;</code></pre>
+
+  <p>Setelah container naik dengan flag di atas (config &amp; sertifikat sudah
+  aman di <code>/etc/openvpn/server/</code>), tinggal start ulang:</p>
+
+  <pre><code>cd /etc/openvpn/server
+
+  openvpn --config server.conf &amp;
+
+  ps aux | grep openvpn | grep -v grep
+
+  ss -tulpn | grep 1194</code></pre>
+
+
+  <h3>Alternatif: generate client .ovpn</h3>
+
+  <p>Setelah server jalan, jalankan installer sekali lagi untuk membuat file
+  client:</p>
+
+  <pre><code>./openvpn-install.sh</code></pre>
+
+  <p>Pilih "install client config" → pilih nama <code>bangandy</code> → file
+  <code>.ovpn</code> tersimpan untuk dipakai di perangkat client.</p>
+
+
+  <h2>Rekomendasi</h2>
+
+  <ol>
+
+  <li><strong>Jangan jalankan OpenVPN di container tanpa flag TUN.</strong>
+  Restart container dengan <code>--cap-add SYS_ADMIN --cap-add NET_ADMIN
+  --device /dev/net/tun</code>.</li>
+
+  <li><code>--privileged</code> hanya untuk testing cepat; untuk produksi pakai
+  <code>--cap-add</code> + <code>--device</code> yang lebih terbatas (lebih
+  aman).</li>
+
+  <li>Kalau container produksi tidak boleh di-restart, jalankan OpenVPN di
+  <strong>host/VM terpisah</strong>, bukan di dalam container.</li>
+
+  <li>Kalau tujuan akhirnya VPN untuk diakses dari luar, perlu <strong>port
+  forwarding UDP 1194</strong> di router/host ke IP server, plus
+  <code>net.ipv4.ip_forward=1</code>.</li>
+
+  <li>Container tanpa systemd (PID 1 bukan systemd): jangan pakai
+  <code>systemctl</code>; start manual dengan <code>openvpn --config ...
+  &amp;</code>.</li>
+
+  </ol>

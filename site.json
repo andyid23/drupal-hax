@@ -906,6 +906,22 @@
       }
     },
     {
+      "id": "item-6f52ad74-dddd-4e41-ba24-2ca4c89ca04d",
+      "indent": 0,
+      "location": "pages/item-6f52ad74-dddd-4e41-ba24-2ca4c89ca04d/index.html",
+      "slug": "instalasi-openvpn-server-docker-tun",
+      "order": 0,
+      "parent": null,
+      "title": "Instalasi OpenVPN Server di Docker: TUN tidak tersedia (tidak bisa jalan)",
+      "description": "",
+      "metadata": {
+        "created": 1797405459,
+        "updated": 1797405459,
+        "images": [],
+        "videos": []
+      }
+    },
+    {
       "id": "item-d4e5f6a7",
       "indent": 0,
       "location": "pages/item-d4e5f6a7/index.html",
