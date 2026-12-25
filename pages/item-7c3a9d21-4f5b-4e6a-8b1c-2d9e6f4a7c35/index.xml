@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<item>
+<id>item-7c3a9d21-4f5b-4e6a-8b1c-2d9e6f4a7c35</id>
+<indent>0</indent>
+<location>pages/item-7c3a9d21-4f5b-4e6a-8b1c-2d9e6f4a7c35/index.xml</location>
+<slug>perubahan-lang-id-sitemap-2026-12-25</slug>
+<order>0</order>
+<parent></parent>
+<title>Perubahan: bahasa id &amp; sitemap — 25 Desember 2026</title>
+<description></description>
+<metadata>
+<created>1799000000</created>
+<updated>1799000000</updated>
+<images>
+</images>
+<videos>
+</videos>
+</metadata>
+<content><![CDATA[<h2>Perubahan: bahasa id &amp; sitemap — 25 Desember 2026</h2>
+
+<h3>Yang diubah</h3>
+
+<ul>
+<li>Modul core <code>language</code> diaktifkan (sebelumnya Disabled); bahasa <code>id</code> (Bahasa Indonesia) ditambahkan; <code>default_langcode</code> en → id. Backup: <code>/tmp/system.site.bak-202612251156.yml</code> (container <code>d8_fpm</code>).</li>
+<li><code>simple_sitemap</code> 8.x-1.9 dipasang (manual tarball di <code>modules/contrib/simplesitemap</code>; composer.json tidak diubah).</li>
+<li><code>simplesitemap.settings</code>: <code>entity_types</code> = <code>node_type</code> + bundle publish (<code>index: true</code>); <code>core:cron</code> men-regenerate sitemap.</li>
+<li>Modul custom <code>sitemap_public</code> (<code>modules/custom/sitemap_public</code>): route <code>/sitemap_index.xml</code> (sitemapindex → <code>/sitemap.xml</code>), route <code>/sitemap.xml</code> diakses publik (<code>_access TRUE</code> + permission <code>TRUE</code> untuk role anonymous).</li>
+</ul>
+
+<h3>Hasil</h3>
+
+<ul>
+<li><code>/</code> dan <code>/node/48</code>: <code>&lt;html lang="id" dir="ltr"&gt;</code>.</li>
+<li><code>/sitemap.xml</code> → 200, 145 URL (<code>/id</code>, <code>/id/node/30</code>, <code>/id/node/50</code>, …).</li>
+<li><code>/sitemap_index.xml</code> → 200, index minimal ke <code>/sitemap.xml</code>.</li>
+</ul>
+
+<h3>Sisa / risiko</h3>
+
+<ul>
+<li><code>simple_sitemap</code> 1.9 versi lama (2016); <code>/sitemap_index.xml</code> dibuat oleh modul lokal, bukan output modul.</li>
+<li>Permission <code>TRUE</code> ditambahkan ke role anonymous (bisa dibatalkan).</li>
+<li>Cron masih warning <code>.htaccess</code> di <code>files/config_.../sync</code> (issue terpisah).</li>
+</ul>]]></content>
+</item>
