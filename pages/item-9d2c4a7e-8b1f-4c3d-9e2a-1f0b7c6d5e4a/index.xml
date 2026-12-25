@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<item>
+<id>item-9d2c4a7e-8b1f-4c3d-9e2a-1f0b7c6d5e4a</id>
+<indent>0</indent>
+<location>pages/item-9d2c4a7e-8b1f-4c3d-9e2a-1f0b7c6d5e4a/index.xml</location>
+<slug>verifikasi-code-rusak-web-2026-12-25</slug>
+<order>0</order>
+<parent></parent>
+<title>Verifikasi code rusak web.pesanweb.my.id — hasil &amp; perubahan 25 Desember 2026</title>
+<description></description>
+<metadata>
+<created>1799000000</created>
+<updated>1799000000</updated>
+<images>
+</images>
+<videos>
+</videos>
+</metadata>
+<content><![CDATA[<h2>Verifikasi code rusak web.pesanweb.my.id — hasil &amp; perubahan 25 Desember 2026</h2><p>Metode: verifikasi <em>read-only</em> pada 24 halaman (home + 23 lesson padanan) dengan <code>Host: web.pesanweb.my.id</code> di 192.168.2.40:8087 dan <code>Host: belajarweb.pesanweb.my.id</code> di 192.168.2.57:8087. Tidak ada konten/konfigurasi diubah saat verifikasi.</p><h3>Ringkasan per poin</h3><table><tbody><tr><th>Poin</th><th>Status</th><th>Bukti / jumlah</th></tr><tr><td>1) Bootstrap/jQuery/attrs</td><td>Masih rusak</td><td>Template navbar: 2× <code>data-toggle</code> + 1× <code>data-target</code> per halaman, 0× <code>data-bs-*</code>; tema memakai bootstrap v4.2.1 lokal. Contoh code: 5.2.0 ×16, jQuery 3.3.1 ×3; SRI ada pada tag CDN 08/11. <code>shrink-to-fit=no</code> 18, <code>javascript:alert</code> 22, <code>href="#"</code> 274, NBSP 2 halaman.</td></tr><tr><td>2) Kutip &amp; komentar rusak</td><td>Masih rusak</td><td>38 komentar <code>&lt;! - ... - &gt;</code> di 7 lesson (03:6, 04:11, 05:2, 07:4, 09:8, 10:5, 11:2); kutip hilang di 04: <code>d-xl-block&gt</code> (seharusnya <code>d-xl-block"</code>).</td></tr><tr><td>3) Gambar &amp; alt</td><td>Masih rusak (path dibetulkan)</td><td>207 URL gambar unik: 165 ×200, 42 ×404 (43 kemunculan) — semua <code>/skilling/learnweb/...</code>; alt kosong 187/315 (59%) web, 183/304 (60%) belajarweb. <code>Cat_November_2010-1a.png</code> tidak ada (yang ada .jpg/.webp) dan tidak merujuk.</td></tr><tr><td>4) Tautan</td><td>Bersih di sampel</td><td>Web: 128×200, 1×302 (/search), 15×000 (artefak teks kode, bukan URL); belajarweb: 112×200, 1×302, 11×000; /lesson/bersiap 200; dash.infinityfree.com 200. Probe learnweb.skilling.us 000 dari agent — belum terverifikasi.</td></tr><tr><td>5) lang/meta/sitemap</td><td>Masih rusak</td><td><code>lang="en"</code> 24/24 web, 23/24 belajarweb; meta description 0/24 keduanya; /sitemap.xml, /sitemap_index.xml, /sitemap semua 404.</td></tr><tr><td>6) Templat &amp; Drupal 8</td><td>Drupal 8 tetap</td><td>Templa bootstrap v4.2.1; contoh 5.2.0/3.3.1; tidak ada upgrade di tempat (sesuai instruksi).</td></tr></tbody></table><h3>Perubahan yang dilakukan (bukan bagian verifikasi)</h3><ul><li><strong>Path gambar:</strong> file aset sebenarnya ada di <code>.../web/skilling/sites/default/files/...</code> (185 MB, 1.083 file), sedangkan URL memakai segmen ekstra <code>/learnweb</code>. Ditambahkan symlink <code>skilling/learnweb/sites/default/files -&gt; ../../../sites/default/files</code>; duplikat 1,2 MB direname <code>files-dup-backup-20261225</code> (tidak dihapus). Hasil: 42/42 URL unik (43 kemunculan) kini 200. Dapat dibatalkan dengan menghapus symlink dan memrestore rename.</li><li>Catatan: pemulihan "dari learnweb" tidak dilakukan karena path learnweb untuk file tersebut 404; file memang ada lokal.</li></ul><h3>Sisa / risiko</h3><ul><li>Alt kosong: 86 entity <code>node__body</code> (1 kemunculan masing-masing) — belum diubah (usulan edit dibatalkan).</li><li><code>lang="en"</code>, meta description 0/24, sitemap 404 — belum diubah.</li><li>Tidak ada restart container; tidak ada DROP/import ulang; tidak ada konten diubah.</li><li>Angka 52 gambar di dokumen vs 42 unik di sampel 24 halaman — kemungkinan ada di halaman lain; symlink sudah menutup seluruh pohon path.</li></ul>]]></content>
+</item>
